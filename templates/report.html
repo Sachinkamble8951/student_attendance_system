@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Attendance Report</h1>
+<form method="get" style="margin-bottom:16px">
+  <input type="date" name="date" value="{{ day }}">
+  <button class="btn" type="submit">Show</button>
+  <a class="btn" href="/export?date={{ day }}">Download CSV</a>
+</form>
+<table>
+  <tr><th>Roll No</th><th>Name</th><th>Course</th><th>Date</th><th>Time</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.roll_no }}</td><td>{{ r.name }}</td><td>{{ r.course }}</td>
+    <td>{{ r.date }}</td><td>{{ r.time }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No attendance recorded for {{ day }}.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+* - Copy*
+_pycache_/
+venv/
+.venv/
+.env
+*.db
+.sqlite
+dataset/
+trainer/
+trainer*.yml
+*.pkl
+attendance*.csv
+
+_pycache_/

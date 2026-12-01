@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard - {{ today }}</h1>
+<div class="cards">
+  <div class="card"><h2>{{ total }}</h2>Total Students</div>
+  <div class="card"><h2>{{ present }}</h2>Present Today</div>
+  <div class="card"><h2>{{ absent }}</h2>Absent Today</div>
+</div>
+<p style="margin-top:24px"><a class="btn" href="/report">View Today's Report</a></p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Registered Students</h1>
+<table>
+  <tr><th>ID</th><th>Roll No</th><th>Name</th><th>Course</th><th>Days Present</th></tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.id }}</td><td>{{ s.roll_no }}</td><td>{{ s.name }}</td>
+    <td>{{ s.course }}</td><td>{{ s.days_present }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No students registered yet. Run register_face.py.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
